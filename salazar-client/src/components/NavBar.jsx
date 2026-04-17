@@ -69,6 +69,36 @@ const NavBar = () => {
 
         </nav> 
 
+ 
+
+        <div className="flex items-center gap-2"> 
+
+          <NavLink 
+
+            to="/auth/signin" 
+
+            className="rounded-full border-2 border-zinc-300 px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.24em] text-zinc-700 transition hover:border-zinc-900 hover:bg-zinc-900 hover:text-zinc-50" 
+
+          > 
+
+            Sign In 
+
+          </NavLink> 
+
+          <NavLink 
+
+            to="/auth/signup" 
+
+            className="rounded-full border-2 border-zinc-900 bg-zinc-900 px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.24em] text-zinc-50 transition hover:bg-zinc-800" 
+
+          > 
+
+            Sign Up 
+
+          </NavLink> 
+
+        </div> 
+
       </div> 
 
     </header> 
@@ -79,4 +109,4 @@ const NavBar = () => {
 
  
 
-export default NavBar; 
+export default NavBar;

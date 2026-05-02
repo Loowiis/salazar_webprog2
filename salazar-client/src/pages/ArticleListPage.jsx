@@ -1,35 +1,83 @@
 import Button from '../components/Button';
 import ArticleList from '../components/ArticleList';
 import articles from '../assets/article-content.js';
+import '../styles/minimal-aesthetic.css';
 
 const ArticleListPage = () => {
   return (
-    <div className="flex w-full flex-col gap-6">
-      <section className="border-y-2 border-zinc-900 bg-zinc-50 px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
-        <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.28em] text-zinc-500">
-          Articles
-        </p>
-        <h1 className="max-w-xl text-3xl font-bold leading-tight text-zinc-900 sm:text-4xl">
-          Featured articles in a simple card grid
-        </h1>
-        <p className="mt-4 max-w-lg text-sm leading-7 text-zinc-600 sm:text-base">
-          A clean wireframe section for article thumbnails, titles, short
-          descriptions, and one clear action per card.
-        </p>
-        <div className="mt-6">
-          <Button to="/">Back Home</Button>
+    <div className="min-h-screen minimal-bg text-elegant">
+      {/* Hero Section */}
+      <section className="min-h-screen flex items-center justify-center px-6 py-12">
+        <div className="max-w-4xl mx-auto text-center">
+          <div className="fade-in-up">
+            <h1 className="text-5xl lg:text-6xl font-bold text-gray-900 leading-tight mb-6">
+              Articles & Insights
+            </h1>
+            
+            <p className="text-xl text-gray-600 mb-8 leading-relaxed max-w-2xl mx-auto">
+              Exploring web development, design principles, and innovative solutions 
+              through thoughtful articles and practical insights.
+            </p>
+            
+            <div className="flex gap-4 justify-center mb-8">
+              <Button 
+                to="/" 
+                variant="primary"
+                className="btn-elegant px-8 py-3 text-sm font-medium"
+              >
+                Back Home
+              </Button>
+              <Button 
+                to="/about"
+                className="btn-elegant px-8 py-3 text-sm font-medium"
+              >
+                About Me
+              </Button>
+            </div>
+            
+            <p className="text-sm text-gray-400 italic">
+              "sharing knowledge, building community"
+            </p>
+          </div>
         </div>
       </section>
 
-      <section className="border-y-2 border-zinc-900 bg-zinc-50 px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
-        <div className="mb-6">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-zinc-500">
-            Featured Articles
-          </p>
-          <h2 className="mt-2 text-2xl font-semibold text-zinc-900">Article card grid</h2>
-        </div>
+      {/* Articles Grid Section */}
+      <section className="py-24 px-6 bg-white">
+        <div className="max-w-6xl mx-auto">
+          <div className="text-center mb-16 fade-in-up">
+            <h2 className="text-4xl font-bold text-gray-900 mb-6">
+              Featured Articles
+            </h2>
+            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+              Dive into topics ranging from modern web development to design patterns 
+              and performance optimization strategies.
+            </p>
+          </div>
 
-        <ArticleList articles={articles} />
+          <div className="fade-in-up stagger-1">
+            <ArticleList articles={articles} />
+          </div>
+        </div>
+      </section>
+
+      {/* CTA Section */}
+      <section className="py-24 px-6">
+        <div className="max-w-4xl mx-auto text-center fade-in-up">
+          <h2 className="text-3xl font-bold text-gray-900 mb-6">
+            Want to collaborate?
+          </h2>
+          <p className="text-lg text-gray-600 mb-8">
+            Have a project in mind or interested in discussing web development topics?
+          </p>
+          <Button 
+            to="/auth/signup" 
+            variant="primary"
+            className="btn-elegant px-12 py-4 text-sm font-medium"
+          >
+            Get In Touch
+          </Button>
+        </div>
       </section>
     </div>
   );

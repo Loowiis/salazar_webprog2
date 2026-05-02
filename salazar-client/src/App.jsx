@@ -1,48 +1,26 @@
-import { createBrowserRouter, RouterProvider } from 'react-router-dom'
-
-// HomePage Structure
-import Layout from './components/Layout';
-import ArticlePage from './pages/ArticlePage';
-import HomePage from './pages/HomePage';
-import AboutPage from './pages/AboutPage';
-import ArticleListPage from './pages/ArticleListPage';
-
+import { BrowserRouter, Routes, Route } from "react-router-dom";
 import AuthLayout from './pages/AuthLayout';
 import SignInPage from './pages/SignInPage';
 import SignUpPage from './pages/SignUpPage';
 
+import DashLayout from './components/DashLayou';
+import DashboardPage from './pages/DashboardPage';
+import UsersPage from './pages/UsersPage';
+import ReportsPage from './pages/ReportsPage';
+
 import NotFoundPage from './pages/NotFoundPage';
-
-const routes = [
-  {
-    path: '/',
-    element: <Layout />,
-    errorElement: <NotFoundPage />,
-    children: [
-      { path: '', element: <HomePage /> },
-      { path: 'about', element: <AboutPage /> },
-      { path: 'articles', element: <ArticleListPage /> },
-      { path: 'articles/:name', element: <ArticlePage /> },
-    ],
-  },
-  {
-    path: "auth/",
-    element: <AuthLayout />,
-    errorElement: <NotFoundPage />,
-    children: [
-      { path: "signin", element: <SignInPage /> },
-      { path: "signup", element: <SignUpPage /> },
-    ],
-  },
-];
-
-const router = createBrowserRouter(routes);
 
 function App() {
   return (
-    <>
-      <RouterProvider router={router} />
-    </>
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<DashLayout />}>
+          <Route index element={<DashboardPage />} />
+          <Route path="reports" element={<ReportsPage />} />
+          <Route path="users" element={<UsersPage />} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
   );
 }
 

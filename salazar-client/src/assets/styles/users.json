@@ -1,0 +1,44 @@
+[
+  {
+    "id": 1,
+    "firstName": "Alex",
+    "lastName": "Morgan",
+    "age": "29",
+    "gender": "female",
+    "contactNumber": "55512345678",
+    "email": "alex.morgan@example.com",
+    "role": "admin",
+    "username": "alexm",
+    "password": "strongpass123",
+    "address": "123 Main St, Cityville",
+    "isActive": true
+  },
+  {
+    "id": 2,
+    "firstName": "Jordan",
+    "lastName": "Hart",
+    "age": "34",
+    "gender": "male",
+    "contactNumber": "55598765432",
+    "email": "jordan.hart@example.com",
+    "role": "editor",
+    "username": "jordanh",
+    "password": "securepass456",
+    "address": "456 Elm Ave, Townsville",
+    "isActive": false
+  },
+  {
+    "id": 3,
+    "firstName": "Sierra",
+    "lastName": "Lopez",
+    "age": "27",
+    "gender": "other",
+    "contactNumber": "55556789012",
+    "email": "sierra.lopez@example.com",
+    "role": "viewer",
+    "username": "sierraL",
+    "password": "viewerpass789",
+    "address": "789 Oak Blvd, Villagetown",
+    "isActive": true
+  }
+]

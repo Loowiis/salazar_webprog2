@@ -1,244 +1,155 @@
+import { useEffect, useState } from 'react';
 import Button from '../components/Button';
 import logo from '../assets/shai.png';
 import canada from '../assets/canada.jpg';
+import tuffest from '../assets/tuffest.jpg';
+import smile from '../assets/smile.jpg';
+import braids from '../assets/braids.jpg';
+import '../styles/minimal-aesthetic.css';
 
-const HomePage = () => { 
+const HomePage = () => {
+  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
 
-  return ( 
+  useEffect(() => {
+    const handleMouseMove = (e) => {
+      const rect = e.currentTarget.getBoundingClientRect();
+      const x = ((e.clientX - rect.left) / rect.width - 0.5) * 15;
+      const y = ((e.clientY - rect.top) / rect.height - 0.5) * 15;
+      setMousePosition({ x, y });
+    };
 
-    <div className="flex w-full flex-col gap-6"> 
+    const imageContainer = document.getElementById('image-3d');
+    if (imageContainer) {
+      imageContainer.addEventListener('mousemove', handleMouseMove);
+      return () => {
+        imageContainer.removeEventListener('mousemove', handleMouseMove);
+      };
+    }
+  }, []);
 
-      <section className="bg-zinc-50 px-4 py-6 sm:px-6 sm:py-8 lg:px-8"> 
-
-        <div className="grid gap-8 lg:grid-cols-2 lg:items-center">
-
-          <div>
-
-            <div className="mb-6">
-
-              <img src={logo} alt="Shai" className="h-12 w-12" />
-
+  return (
+    <div className="min-h-screen minimal-bg text-elegant">
+      {/* Hero Section */}
+      <section className="min-h-screen flex items-center justify-center px-6 py-12">
+        <div className="max-w-6xl mx-auto grid lg:grid-cols-2 gap-16 items-center">
+          
+          {/* Text Content */}
+          <div className="fade-in-up">
+            <div className="mb-8">
+              <img 
+                src={logo} 
+                alt="Shai" 
+                className="h-16 w-16 rounded-2xl shadow-lg"
+              />
             </div>
-
-            <h1 className="max-w-xl text-4xl font-bold leading-tight text-zinc-900 sm:text-5xl">
-
+            
+            <h1 className="text-6xl lg:text-7xl font-bold text-gray-900 leading-tight mb-6">
               Shai Saint-Louis
-
             </h1>
-
-            <p className="mt-6 max-w-lg text-base leading-8 text-zinc-600">
-
-              I am a certified hooper
+            
+            <p className="text-xl text-gray-600 mb-8 leading-relaxed">
+              Certified hooper 
             </p>
-
-            <div className="mt-8 flex gap-3">
-
-              <Button to="/about" variant="primary">
-
-                Discover More
-
+            
+            <div className="flex gap-4 mb-8">
+              <Button 
+                to="/about" 
+                variant="primary"
+                className="btn-elegant px-8 py-3 text-sm font-medium"
+              >
+                Discover
               </Button>
-
-              <Button to="/articles">View Articles</Button>
-
+              <Button 
+                to="/articles"
+                className="btn-elegant px-8 py-3 text-sm font-medium"
+              >
+                Articles
+              </Button>
             </div>
-
-            <p className="mt-6 text-xs text-zinc-500">my whole life is consistent</p>
-
+            
+            <p className="text-sm text-gray-400 italic">
+              "my whole life is consistent"
+            </p>
           </div>
 
-          <div className="rounded-3xl border-2 border-zinc-300 bg-gradient-to-br from-zinc-50 to-zinc-100 p-8">
-
-            <div className="flex aspect-square items-center justify-center rounded-2xl bg-gradient-to-br from-zinc-200 to-zinc-300 overflow-hidden">
-
-              <img src={canada} alt="Canada" className="h-full w-full object-cover" />
-
+          {/* 3D Animated Image */}
+          <div id="image-3d" className="image-3d-container">
+            <div 
+              className="image-3d relative w-96 h-96 mx-auto"
+              style={{
+                transform: `rotateY(${mousePosition.x}deg) rotateX(${-mousePosition.y}deg)`,
+              }}
+            >
+              <div className="w-full h-full bg-white rounded-3xl shadow-2xl overflow-hidden">
+                <img 
+                  src={canada} 
+                  alt="Canada" 
+                  className="w-full h-full object-cover"
+                />
+              </div>
             </div>
-
-          </div> 
-
-        </div> 
-
-      </section> 
-
- 
-
-      <section className="border-y-2 border-zinc-900 bg-zinc-50 px-4 py-6 sm:px-6 sm:py-8 lg:px-8"> 
-
-        <div className="mb-6"> 
-
-          <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-zinc-500"> 
-
-            Why Choose? 
-
-          </p> 
-
-          <h2 className="mt-2 text-3xl font-bold text-zinc-900">Industry-leading capabilities</h2> 
-
-        </div> 
-
- 
-
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4"> 
-
-          <div className="rounded-2xl border-2 border-zinc-300 bg-white p-6 hover:shadow-lg transition"> 
-
-            <div className="text-3xl font-bold text-zinc-900">50+</div> 
-
-            <p className="mt-3 text-sm font-semibold text-zinc-600 uppercase tracking-wide"> 
-
-              Components 
-
-            </p> 
-
-            <p className="mt-2 text-xs text-zinc-500">Ready-to-use, fully customizable UI elements</p> 
-
-          </div> 
-
-          <div className="rounded-2xl border-2 border-zinc-300 bg-white p-6 hover:shadow-lg transition"> 
-
-            <div className="text-3xl font-bold text-zinc-900">100%</div> 
-
-            <p className="mt-3 text-sm font-semibold text-zinc-600 uppercase tracking-wide"> 
-
-              Responsive 
-
-            </p> 
-
-            <p className="mt-2 text-xs text-zinc-500">Works seamlessly on all devices</p> 
-
-          </div> 
-
-          <div className="rounded-2xl border-2 border-zinc-300 bg-white p-6 hover:shadow-lg transition"> 
-
-            <div className="text-3xl font-bold text-zinc-900">A11y</div> 
-
-            <p className="mt-3 text-sm font-semibold text-zinc-600 uppercase tracking-wide"> 
-
-              Accessible 
-
-            </p> 
-
-            <p className="mt-2 text-xs text-zinc-500">WCAG 2.1 AA compliant</p> 
-
-          </div> 
-
-          <div className="rounded-2xl border-2 border-zinc-300 bg-white p-6 hover:shadow-lg transition"> 
-
-            <div className="text-3xl font-bold text-zinc-900">Free</div> 
-
-            <p className="mt-3 text-sm font-semibold text-zinc-600 uppercase tracking-wide"> 
-
-              Open Source 
-
-            </p> 
-
-            <p className="mt-2 text-xs text-zinc-500">MIT licensed and community-driven</p> 
-
-          </div> 
-
-        </div> 
-
-      </section> 
-
-    <section className="border-y-2 border-zinc-900 bg-zinc-50 px-4 py-6 sm:px-6 sm:py-8 lg:px-8"> 
-
-        <div className="mb-6"> 
-
-          <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-zinc-500"> 
-
-            Feature Cards 
-
-          </p> 
-
-          <h2 className="mt-2 text-2xl font-semibold text-zinc-900">Simple wireframe cards</h2> 
-
-        </div> 
-
- 
-
-        <div className="grid gap-4 md:grid-cols-3"> 
-
-          {/* Feature Card One */} 
-
-          <article className="rounded-3xl border-2 border-zinc-900 bg-zinc-100 p-4"> 
-
-            <div className="flex aspect-4/3 items-center justify-center rounded-[1.25rem] bg-zinc-200"> 
-
-              <div className="h-12 w-12 rounded-full border-2 border-zinc-300 bg-zinc-100" /> 
-
-            </div> 
-
-            <h3 className="mt-4 text-lg font-semibold text-zinc-900">Feature Card One</h3> 
-
-            <p className="mt-3 text-sm leading-6 text-zinc-600"> 
-
-              A clean placeholder for title, short text, and action. 
-
-            </p> 
-
-            <Button className="mt-4" variant="primary">View More</Button> 
-
-          </article> 
-
- 
-
-          {/* Feature Card Two */} 
-
-          <article className="rounded-3xl border-2 border-zinc-900 bg-zinc-100 p-4"> 
-
-            <div className="flex aspect-4/3 items-center justify-center rounded-[1.25rem] bg-zinc-200"> 
-
-              <div className="h-12 w-12 rounded-full border-2 border-zinc-300 bg-zinc-100" /> 
-
-            </div> 
-
-            <h3 className="mt-4 text-lg font-semibold text-zinc-900">Feature Card Two</h3> 
-
-            <p className="mt-3 text-sm leading-6 text-zinc-600"> 
-
-              Balanced spacing keeps the card layout easy to scan. 
-
-            </p> 
-
-            <Button className="mt-4" variant="primary">View More</Button> 
-
-          </article> 
-
- 
-
-          {/* Feature Card Three */} 
-
-          <article className="rounded-3xl border-2 border-zinc-900 bg-zinc-100 p-4"> 
-
-            <div className="flex aspect-4/3 items-center justify-center rounded-[1.25rem] bg-zinc-200"> 
-
-              <div className="h-12 w-12 rounded-full border-2 border-zinc-300 bg-zinc-100" /> 
-
-            </div> 
-
-            <h3 className="mt-4 text-lg font-semibold text-zinc-900">Feature Card Three</h3> 
-
-            <p className="mt-3 text-sm leading-6 text-zinc-600"> 
-
-              Repeated blocks give the page a consistent wireframe rhythm. 
-
-            </p> 
-
-            <Button className="mt-4" variant="primary">View More</Button> 
-
-          </article> 
-
-        </div> 
-
-      </section> 
-
-    </div> 
-
-  ); 
-
-}; 
-
- 
-
-export default HomePage; 
+          </div>
+        </div>
+      </section>
+
+      {/* Minimal Features Section */}
+      <section className="py-24 px-6">
+        <div className="max-w-4xl mx-auto text-center">
+          <h2 className="text-4xl font-bold text-gray-900 mb-16 fade-in-up stagger-1">
+            Aura
+          </h2>
+          
+          <div className="grid md:grid-cols-3 gap-8">
+            <div className="minimal-card fade-in-up stagger-2">
+              <div className="w-full h-64 overflow-hidden rounded-lg mb-4">
+                <img src={tuffest} alt="Tuffest" className="w-full h-full object-cover" />
+              </div>
+              <div className="text-5xl font-bold text-gray-900 mb-4"></div>
+              <h3 className="text-lg font-medium text-gray-800 mb-2"></h3>
+              <p className="text-gray-600"></p>
+            </div>
+            
+            <div className="minimal-card fade-in-up stagger-3">
+              <div className="w-full h-64 overflow-hidden rounded-lg mb-4">
+                <img src={smile} alt="Smile" className="w-full h-full object-cover" />
+              </div>
+              <div className="text-5xl font-bold text-gray-900 mb-4"></div>
+              <h3 className="text-lg font-medium text-gray-800 mb-2"></h3>
+              <p className="text-gray-600"></p>
+            </div>
+            
+            <div className="minimal-card fade-in-up stagger-4">
+              <div className="w-full h-64 overflow-hidden rounded-lg mb-4">
+                <img src={braids} alt="Braids" className="w-full h-full object-cover" />
+              </div>
+              <div className="text-5xl font-bold text-gray-900 mb-4"></div>
+              <h3 className="text-lg font-medium text-gray-800 mb-2"></h3>
+              <p className="text-gray-600"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Simple CTA */}
+      <section className="py-24 px-6 bg-white">
+        <div className="max-w-4xl mx-auto text-center fade-in-up">
+          <h2 className="text-3xl font-bold text-gray-900 mb-6">
+            Let's Create Something Amazing
+          </h2>
+          <p className="text-lg text-gray-600 mb-8">
+            Join me on this journey of creativity and innovation.
+          </p>
+          <Button 
+            to="/auth/signup" 
+            variant="primary"
+            className="btn-elegant px-12 py-4 text-sm font-medium"
+          >
+            Get Started
+          </Button>
+        </div>
+      </section>
+    </div>
+  );
+};
+
+export default HomePage;

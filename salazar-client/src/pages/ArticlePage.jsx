@@ -1,12 +1,47 @@
+import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import Button from '../components/Button';
-import articles from '../assets/article-content.js';
+import { getArticleImage } from '../lib/articleImages';
+import { loadArticle } from '../lib/articles';
 
 function ArticlePage() {
   const { name } = useParams();
-  const article = articles.find((item) => item.name === name);
+  const [article, setArticle] = useState(null);
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState('');
 
-  if (!article) {
+  useEffect(() => {
+    let isActive = true;
+
+    loadArticle(name)
+      .then((nextArticle) => {
+        if (!isActive) return;
+        setArticle(nextArticle);
+        setError('');
+      })
+      .catch((loadError) => {
+        if (!isActive) return;
+        setArticle(null);
+        setError(loadError.message || 'Article not found.');
+      })
+      .finally(() => {
+        if (isActive) setIsLoading(false);
+      });
+
+    return () => {
+      isActive = false;
+    };
+  }, [name]);
+
+  if (isLoading) {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-zinc-100 px-4 py-20">
+        <p className="text-sm text-zinc-600">Loading article from MongoDB...</p>
+      </div>
+    );
+  }
+
+  if (!article || error) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-zinc-100 px-4 py-20">
         <div className="w-full max-w-3xl rounded-[2rem] border border-zinc-300 bg-white p-10 text-center shadow-[0_25px_50px_-25px_rgba(15,23,42,0.5)]">
@@ -42,8 +77,12 @@ function ArticlePage() {
 
       <section className="border-y-2 border-zinc-900 bg-zinc-50 px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
         <div className="mx-auto max-w-3xl space-y-6">
-          <div className="flex aspect-[4/3] items-center justify-center rounded-[1.75rem] border-2 border-zinc-900 bg-zinc-200">
-            <div className="h-24 w-24 rounded-full border-2 border-zinc-300 bg-zinc-100" />
+          <div className="overflow-hidden rounded-[1.75rem] border-2 border-zinc-900 bg-zinc-200">
+            <img
+              src={getArticleImage(article.imageKey)}
+              alt={article.title}
+              className="h-full w-full object-cover"
+            />
           </div>
 
           <div className="space-y-5 text-zinc-700">

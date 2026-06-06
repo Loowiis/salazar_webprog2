@@ -1,6 +1,7 @@
-import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
 import Button from '../components/Button';
+import { getCurrentUser, signUp } from '../lib/auth';
 
 const inputClasses = 
   'mt-2 w-full rounded-xl border border-zinc-300 bg-zinc-100 px-4 py-3 text-sm text-zinc-900 outline-none transition placeholder:text-zinc-400 focus:border-zinc-900 focus:bg-zinc-50';
@@ -19,8 +20,16 @@ const SignUpPage = () => {
     agreeToTerms: false
   });
   const [errors, setErrors] = useState({});
+  const [authError, setAuthError] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [passwordStrength, setPasswordStrength] = useState(0);
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    if (getCurrentUser()) {
+      navigate('/dashboard');
+    }
+  }, [navigate]);
 
   const checkPasswordStrength = (password) => {
     let strength = 0;
@@ -78,11 +87,22 @@ const SignUpPage = () => {
     e.preventDefault();
     if (validateForm()) {
       setIsLoading(true);
-      // Simulate API call
-      setTimeout(() => {
-        setIsLoading(false);
-        console.log('Signup attempt:', formData);
-      }, 1000);
+      setAuthError('');
+
+      const result = await signUp({
+        firstName: formData.firstName,
+        lastName: formData.lastName,
+        email: formData.email,
+        password: formData.password,
+      });
+
+      setIsLoading(false);
+      if (result.success) {
+        navigate('/dashboard');
+      } else {
+        setAuthError(result.message);
+        if (result.errors) setErrors((prev) => ({ ...prev, ...result.errors }));
+      }
     }
   };
 
@@ -267,6 +287,10 @@ const SignUpPage = () => {
           {isLoading ? 'Creating Account...' : 'Create Account'}
         </Button>
 
+        {authError && (
+          <p className="mt-2 text-sm text-red-600">{authError}</p>
+        )}
+
         <div className="relative">
           <div className="absolute inset-0 flex items-center">
             <div className="w-full border-t border-zinc-200" />
@@ -303,14 +327,28 @@ const SignUpPage = () => {
         </div>
       </form>
 
-      <div className="mt-8 text-center text-sm text-zinc-600">
-        Already have an account?{' '}
-        <Link 
-          to="/auth/signin" 
-          className="font-semibold text-zinc-900 transition hover:text-zinc-600 underline-offset-4 hover:underline"
-        >
-          Sign in instead
-        </Link>
+      <div className="mt-8 space-y-4">
+        <div className="text-center text-sm text-zinc-600">
+          Already have an account?{' '}
+          <Link 
+            to="/auth/signin" 
+            className="font-semibold text-zinc-900 transition hover:text-zinc-600 underline-offset-4 hover:underline"
+          >
+            Sign in instead
+          </Link>
+        </div>
+        
+        <div className="text-center">
+          <Link
+            to="/"
+            className="inline-flex items-center gap-2 text-sm font-medium text-zinc-700 transition hover:text-zinc-900 underline-offset-4 hover:underline"
+          >
+            <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+            </svg>
+            Back to Home
+          </Link>
+        </div>
       </div>
     </>
   );

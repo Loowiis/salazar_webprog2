@@ -1,0 +1,11 @@
+{
+  "private": true,
+  "scripts": {
+    "dev": "npm --prefix salazar-client run dev",
+    "dev:server": "npm --prefix salazar-client run dev:server",
+    "db:check": "npm --prefix salazar-client run db:check",
+    "build": "npm --prefix salazar-client run build",
+    "lint": "npm --prefix salazar-client run lint",
+    "preview": "npm --prefix salazar-client run preview"
+  }
+}
